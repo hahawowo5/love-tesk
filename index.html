@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>专业爱情测评 · 什么样的异性更适合你</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<style>
+  /* ===== 治愈系配色 ===== */
+  :root{
+    --cream:#FDF9F5;
+    --paper:rgba(255,255,255,.72);
+    --ink:#463D36;
+    --ink-2:#7A6C61;
+    --ink-3:#AC9E92;
+    --line:rgba(70,61,54,.10);
+    --blush:#F2D7D2;
+    --coral:#D08E78;
+    --coral-deep:#B97661;
+    --apricot:#F7E3CE;
+    --sage:#B9CDB4;
+    --sage-deep:#8CA386;
+    --sky:#C9DCE3;
+    --radius:30px;
+    --serif:'Noto Serif SC',"Songti SC",'Source Han Serif SC',STSong,serif;
+    --sans:'Noto Sans SC',"PingFang SC",'Microsoft YaHei',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.75;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* 漂浮柔光 */
+  .glow{position:fixed;pointer-events:none;z-index:0;filter:blur(90px);border-radius:50%;}
+  .glow.g1{width:52vw;height:52vw;left:-14vw;top:-16vw;background:radial-gradient(circle,rgba(242,215,210,.85),rgba(242,215,210,0) 70%);animation:float1 22s ease-in-out infinite;}
+  .glow.g2{width:46vw;height:46vw;right:-12vw;top:2vw;background:radial-gradient(circle,rgba(247,227,206,.8),rgba(247,227,206,0) 70%);animation:float2 26s ease-in-out infinite;}
+  .glow.g3{width:54vw;height:54vw;left:18vw;bottom:-26vw;background:radial-gradient(circle,rgba(185,205,180,.55),rgba(185,205,180,0) 70%);animation:float1 30s ease-in-out infinite reverse;}
+  @keyframes float1{0%,100%{transform:translate3d(0,0,0);}50%{transform:translate3d(3vw,3vh,0);}}
+  @keyframes float2{0%,100%{transform:translate3d(0,0,0);}50%{transform:translate3d(-3vw,4vh,0);}}
+
+  .wrap{position:relative;z-index:1;width:min(920px,100%);margin:0 auto;padding:34px 20px 58px;}
+
+  /* ===== 顶栏 ===== */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 4px 20px;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .brand{font-weight:500;color:var(--ink-2);letter-spacing:.16em;}
+  .brand i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:middle;}
+
+  /* ===== 卡片 ===== */
+  .card{
+    background:var(--paper);
+    border:1px solid rgba(255,255,255,.92);
+    border-radius:var(--radius);
+    padding:clamp(26px,4.4vw,56px);
+    box-shadow:0 30px 70px -42px rgba(160,120,100,.55), 0 1px 0 rgba(255,255,255,.9) inset;
+    backdrop-filter:blur(20px) saturate(1.06);
+    -webkit-backdrop-filter:blur(20px) saturate(1.06);
+    animation:viewIn .45s cubic-bezier(.22,.8,.24,1) both;
+  }
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion: reduce){
+    .card,.ring-fill,.bar-fill,.radar-fill{animation:none !important;}
+    .glow{animation:none !important;}
+    .opt,.btn-primary,.btn-ghost{transition:none;}
+  }
+
+  /* ===== 首屏 ===== */
+  .intro{text-align:center;}
+  .seal{
+    width:74px;height:74px;margin:0 auto 26px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(247,227,206,.6));
+    border:1px solid rgba(208,142,120,.28);
+    box-shadow:0 16px 30px -18px rgba(185,118,97,.5);
+  }
+  .seal svg{width:30px;height:30px;display:block;}
+
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.22em;color:var(--coral-deep);
+    margin-bottom:16px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(32px,5.2vw,52px);
+    line-height:1.24;letter-spacing:.01em;margin:0;
+  }
+  .subline{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(17px,2.4vw,22px);
+    color:var(--ink-2);
+    margin:18px 0 0;
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    flex-wrap:wrap;
+  }
+  .subline i{display:block;width:26px;height:1px;background:rgba(208,142,120,.5);}
+  .lead{
+    font-size:15.5px;line-height:2;color:var(--ink-2);font-weight:300;
+    max-width:32em;margin:26px auto 0;
+  }
+  .meta-row{
+    display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,34px);
+    margin:32px 0 0;flex-wrap:wrap;
+    font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);
+  }
+  .meta-row span{display:flex;align-items:center;gap:7px;}
+  .meta-row em{
+    width:4px;height:4px;border-radius:50%;background:var(--sage-deep);
+    display:inline-block;font-style:normal;
+  }
+  .divider{
+    height:1px;margin:34px auto;
+    background:linear-gradient(90deg,rgba(70,61,54,0),rgba(70,61,54,.12),rgba(70,61,54,0));
+  }
+  .principle{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    text-align:left;margin:0 0 30px;
+  }
+  .principle div{
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:16px;padding:16px 18px;
+  }
+  .principle b{display:block;font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:4px;letter-spacing:.02em;}
+  .principle p{font-size:11.8px;line-height:1.75;color:var(--ink-2);margin:0;font-weight:300;}
+
+  .btn-primary{
+    display:inline-flex;align-items:center;justify-content:center;gap:11px;
+    padding:15px 36px;border:0;border-radius:999px;
+    background:linear-gradient(135deg,#DB9C86,#BF7C66);
+    color:#FFFBF8;font-family:var(--sans);font-size:15px;letter-spacing:.08em;
+    cursor:pointer;
+    box-shadow:0 18px 34px -16px rgba(191,124,102,.85);
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 40px -16px rgba(191,124,102,.9);filter:brightness(1.03);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-primary span{transition:transform .25s ease;}
+  .btn-primary:hover span{transform:translateX(3px);}
+
+  .btn-ghost{
+    padding:13px 26px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.5);color:var(--ink-2);
+    font-family:var(--sans);font-size:14px;letter-spacing:.04em;cursor:pointer;
+    transition:.25s ease;
+  }
+  .btn-ghost:hover{background:#fff;color:var(--ink);border-color:rgba(208,142,120,.55);}
+  .btn-ghost:disabled{opacity:.3;cursor:not-allowed;}
+
+  .tiny{font-size:11.5px;color:var(--ink-3);margin:14px 0 0;letter-spacing:.04em;}
+  .foot{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--ink-3);margin-top:24px;}
+
+  /* ===== 答题 ===== */
+  .progress{height:3px;border-radius:999px;background:rgba(70,61,54,.08);overflow:hidden;margin-bottom:30px;}
+  .progress-fill{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,#F2D7D2,#D08E78);
+    transition:width .5s cubic-bezier(.22,.8,.24,1);
+  }
+  .q-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .q-no{font-family:var(--serif);font-size:13.5px;letter-spacing:.1em;color:var(--coral-deep);}
+  .q-no span{color:var(--ink-3);font-size:11.5px;}
+  .q-dim{font-size:11px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;}
+  .q-text{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(19px,2.5vw,26px);line-height:1.65;
+    margin:0 0 32px;max-width:26em;
+  }
+  .opts{display:flex;gap:9px;flex-wrap:wrap;}
+  .opt{
+    flex:1 1 0;min-width:96px;
+    padding:14px 10px;
+    border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.55);
+    color:var(--ink-2);font-family:var(--sans);font-size:13.5px;
+    cursor:pointer;transition:.22s ease;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    line-height:1.3;
+  }
+  .opt .n{
+    font-family:var(--serif);font-size:11px;color:var(--ink-3);
+    letter-spacing:.06em;
+  }
+  .opt:hover{background:#fff;border-color:rgba(208,142,120,.5);color:var(--ink);transform:translateY(-2px);}
+  .opt.sel{
+    background:linear-gradient(160deg,#FBEDE8,#F6E0D8);
+    border-color:rgba(208,142,120,.75);
+    color:var(--coral-deep);
+    box-shadow:0 10px 22px -16px rgba(191,124,102,.9);
+  }
+  .opt.sel .n{color:var(--coral);}
+  .quiz-foot{display:flex;align-items:center;justify-content:space-between;margin-top:32px;gap:16px;}
+  .hint{font-size:11px;letter-spacing:.08em;color:var(--ink-3);}
+
+  /* ===== 结果 ===== */
+  .result-hero{text-align:center;margin-bottom:8px;}
+  .result-hero .eyebrow{margin-bottom:12px;}
+  .type-name{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(30px,4.6vw,44px);line-height:1.3;margin:0;
+    color:var(--coral-deep);
+  }
+  .type-name small{
+    display:block;font-size:.34em;font-weight:400;letter-spacing:.24em;
+    color:var(--ink-3);margin-top:12px;
+  }
+  .type-tagline{
+    font-family:var(--serif);font-size:clamp(16px,2.2vw,19px);
+    color:var(--ink-2);margin:18px 0 0;
+  }
+  .type-desc{
+    font-size:14.5px;line-height:2;color:var(--ink-2);font-weight:300;
+    max-width:30em;margin:20px auto 0;
+  }
+
+  .radar-block{
+    display:flex;align-items:center;gap:clamp(20px,4vw,44px);
+    margin:34px 0 0;flex-wrap:wrap;justify-content:center;
+  }
+  .radar-wrap{width:min(306px,74vw);flex:none;}
+  .radar-wrap svg{width:100%;height:auto;display:block;overflow:visible;}
+  .radar-fill{animation:radarIn 1.1s cubic-bezier(.22,.8,.24,1) .15s both;transform-origin:150px 150px;}
+  @keyframes radarIn{from{opacity:0;transform:scale(.4);}to{opacity:1;transform:scale(1);}}
+
+  .dim-list{flex:1;min-width:230px;display:flex;flex-direction:column;gap:14px;}
+  .dim-item{display:flex;flex-direction:column;gap:5px;}
+  .dim-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .dim-name{font-size:13px;color:var(--ink);letter-spacing:.02em;}
+  .dim-val{font-family:var(--serif);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+  .dim-track{height:5px;border-radius:999px;background:rgba(70,61,54,.07);overflow:hidden;}
+  .dim-fill{height:100%;border-radius:999px;background:var(--c,var(--coral));animation:barIn .9s cubic-bezier(.22,.8,.24,1) .3s both;}
+  @keyframes barIn{from{width:0;}to{width:var(--w);}}
+  .dim-note{font-size:11px;color:#8E8075;font-weight:300;line-height:1.6;}
+
+  .sec{margin-top:36px;}
+  .sec-title{
+    font-family:var(--serif);font-weight:600;font-size:17px;
+    letter-spacing:.02em;margin:0 0 6px;
+  }
+  .sec-sub{font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin:0 0 18px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .chip{
+    padding:7px 15px;border-radius:999px;font-size:12.5px;letter-spacing:.02em;
+    background:rgba(247,227,206,.55);color:#9A6E4F;
+    border:1px solid rgba(247,227,206,.9);
+  }
+  .chip.warm{background:rgba(242,215,210,.6);color:#A96C5E;border-color:rgba(242,215,210,.95);}
+  .chip.cool{background:rgba(201,220,227,.55);color:#5D7E8A;border-color:rgba(201,220,227,.9);}
+  .chip.green{background:rgba(185,205,180,.5);color:#5F7857;border-color:rgba(185,205,180,.9);}
+  .sec-text{font-size:14px;line-height:1.95;color:var(--ink-2);font-weight:300;margin:0;}
+  .sec-text b{font-weight:500;color:var(--ink);}
+
+  .tips{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;counter-reset:tp;}
+  .tips li{
+    counter-increment:tp;position:relative;padding-left:38px;
+    font-size:14px;line-height:1.85;color:var(--ink-2);font-weight:300;
+  }
+  .tips li::before{
+    content:counter(tp);position:absolute;left:0;top:2px;
+    width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:11.5px;color:var(--coral-deep);
+    background:rgba(242,215,210,.7);
+  }
+  .tips li b{font-weight:500;color:var(--ink);}
+
+  .love-lang{
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    padding:22px 24px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(247,227,206,.55),rgba(242,215,210,.4));
+    border:1px solid rgba(255,255,255,.9);
+  }
+  .love-lang .big{
+    font-family:var(--serif);font-size:22px;font-weight:600;color:#A96C5E;
+    letter-spacing:.04em;line-height:1.3;
+  }
+  .love-lang .big small{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;color:var(--ink-3);margin-top:5px;}
+  .love-lang p{font-size:13px;line-height:1.85;color:var(--ink-2);font-weight:300;margin:0;flex:1;min-width:200px;}
+
+  .note-box{
+    margin-top:30px;padding:16px 20px;
+    background:rgba(255,255,255,.5);
+    border-left:3px solid rgba(185,205,180,.9);
+    border-radius:4px 14px 14px 4px;
+    font-size:12.3px;line-height:1.85;color:var(--ink-3);font-weight:300;
+  }
+  .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:34px;}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:720px){
+    .principle{grid-template-columns:1fr;gap:10px;}
+    .principle p{font-size:11.5px;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:22px 14px 46px;}
+    .card{border-radius:24px;}
+    .topbar{font-size:9.5px;letter-spacing:.12em;padding-bottom:16px;}
+    .seal{width:62px;height:62px;margin-bottom:20px;}
+    .opts{gap:7px;}
+    .opt{min-width:calc(50% - 4px);padding:12px 8px;font-size:13px;}
+    .opt .n{display:none;}
+    .hint{display:none;}
+    .quiz-foot{margin-top:26px;justify-content:flex-start;}
+    .radar-block{gap:16px;}
+    .radar-wrap{width:min(240px,66vw);}
+    .actions{flex-direction:column;align-items:stretch;}
+    .actions .btn-primary,.actions .btn-ghost{width:100%;}
+    .love-lang{padding:18px 18px;gap:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+<main id="app"></main>
+
+<script>
+/* =========================================================
+   题库：20 题 / 5 级同意度
+   D 亲密需要 | C 冲突直接度 | S 情绪稳定 | L 生活规划 | A 爱的语言
+   rev = true 表示反向计分
+   ========================================================= */
+var Q = [
+  { dim:'D', rev:false, t:'我希望对方参与我生活里的大部分事情。' },
+  { dim:'D', rev:true,  t:'我需要一段完全属于自己、谁也别来打扰的时间。' },
+  { dim:'D', rev:false, t:'对方日常里的琐碎小事，我都想知道，这样才踏实。' },
+
+  { dim:'C', rev:false, t:'有不满，我会当场说出来，哪怕气氛会变差。' },
+  { dim:'C', rev:true,  t:'起冲突时，我第一反应是先离开现场，等自己缓过来。' },
+  { dim:'C', rev:true,  t:'我宁愿自己慢慢消化，也不想为小事起争执。' },
+  { dim:'C', rev:false, t:'我会主动说「我们把这件事说清楚」。' },
+
+  { dim:'S', rev:true,  t:'对方回复慢一点，我就会猜测是不是自己做错了什么。' },
+  { dim:'S', rev:true,  t:'关系里的一点小变化，很容易影响我一整天的心情。' },
+  { dim:'S', rev:false, t:'即使对方暂时没空，我也能安心做自己的事。' },
+  { dim:'S', rev:false, t:'我很少因为对方一句话，反复回想很久。' },
+
+  { dim:'L', rev:false, t:'我喜欢把周末提前安排好，而不是当天临时决定。' },
+  { dim:'L', rev:false, t:'计划被打乱时，我会明显不舒服。' },
+  { dim:'L', rev:true,  t:'说走就走的旅行，对我很有吸引力。' },
+  { dim:'L', rev:false, t:'我习惯把事情提前做完，而不是拖到最后。' },
+
+  { dim:'A', lang:'words', t:'一句认真的「我很喜欢你」，比什么礼物都管用。' },
+  { dim:'A', lang:'acts',  t:'他默默替我把麻烦事处理好，我会特别心动。' },
+  { dim:'A', lang:'time',  t:'一起待着、各做各的事也不尴尬，是我最想要的相处。' },
+  { dim:'A', lang:'gifts', t:'他记得我随口说过的小事，突然给我一个小惊喜，最让我心动。' },
+  { dim:'A', lang:'touch', t:'拥抱、牵手这类身体接触，是我最快获得安全感的方式。' }
+];
+
+var OPTIONS = ['很不同意', '有点不同意', '说不好', '有点同意', '很同意'];
+
+var DIMS = [
+  { key:'D', name:'亲密需要', color:'#D08E78', note:'越高越需要高频陪伴与参与' },
+  { key:'C', name:'冲突直接度', color:'#B9CDB4', note:'越高越倾向当场把话说清' },
+  { key:'S', name:'情绪稳定', color:'#C9DCE3', note:'越高越不容易被细节牵动' },
+  { key:'L', name:'生活规划', color:'#D8C3A5', note:'越高越依赖计划与确定性' }
+];
+
+var LANGS = {
+  words:{ name:'语言肯定', en:'WORDS', tip:'对你来说，「被说出来」才算数。一句具体、认真的肯定，比任何安排都更能让你安心。' },
+  acts: { name:'行动服务', en:'ACTS',  tip:'行动派的浪漫。他不必说得多好听，只要把麻烦事替你处理掉，你就会觉得被爱到实处。' },
+  time: { name:'精心陪伴', en:'TIME',  tip:'你要的是「全部注意力」——手机放下、人坐在这里，一起虚度的时间才是最好的礼物。' },
+  gifts:{ name:'礼物心意', en:'GIFTS', tip:'你在意的不是价格，而是「他记得」。能看出他听过你说的话，才是这份心意的重量。' },
+  touch:{ name:'身体触碰', en:'TOUCH', tip:'一个拥抱对你的安抚效率，高于十句解释。别低估牵手、靠着肩膀这些微小接触的作用。' }
+};
+
+/* ===== 四种关系画像 ===== */
+var TYPES = {
+  calm: {
+    name:'静水', en:'THE STILL WATER',
+    tagline:'你爱得稳，也允许自己被爱。',
+    desc:'你能靠近，也能独处。关系里你不急着试探，也不怕把需要说出口——这让你成为少数能在亲密里保留呼吸感的人。',
+    match:['情绪稳定','会说清楚','有自己的热爱','不玩暧昧'],
+    matchText:'适合你的是同样稳定的人：他不需要你反复证明爱意，也愿意在不舒服的时候把话摊开。你们更像两条并行的河，各自有水流，也共享同一片河床。',
+    avoid:['长期试探型','忽冷忽热','把沉默当武器'],
+    avoidText:'要留意那些需要你不断猜测和自证的人。你有耐心，但耐心不该被当成无限供应的资源——爱不该是一场持续的资格考。',
+    tips:[
+      '<b>别把「我没事」当体贴。</b>你的稳定容易让对方误以为你不需要照顾，偶尔示弱，关系才有来有回。',
+      '<b>把喜欢的表达方式讲明白。</b>你不说，对方只能猜；说出来不是索取，是给对方一份使用说明。',
+      '<b>留住关系之外的自己。</b>你的独立是这段关系里最珍贵的部分，别因为相处顺利就把它交出去。'
+    ]
+  },
+  anxious: {
+    name:'涨潮', en:'THE RISING TIDE',
+    tagline:'你爱得很满，也容易淹到自己。',
+    desc:'你的爱来得快、浓度高。你能敏锐地察觉对方情绪的细微变化，也因此常常先于对方感到不安。你不是太敏感，你只是接收得太清楚。',
+    match:['回应及时','情绪稳定','会主动报备','表达清晰'],
+    matchText:'适合你的是「回应型」的人：消息不必秒回，但会让你知道他在；不玩暧昧、不用冷处理。你需要的从来不是二十四小时在线，而是不必靠猜就能确认的确定感。',
+    avoid:['忽冷忽热型','回避型','边界模糊的暧昧高手'],
+    avoidText:'那些靠「退一步」来掌握节奏的人，会把你最脆弱的部分反复激活。不是你不值得，是这种相处方式会持续消耗你——及时识别，比努力感化更有效。',
+    tips:[
+      '<b>把「我有点慌」说出来，而不是用试探去验证。</b>试探得到的答案，永远安抚不了不安。',
+      '<b>给自己准备一个「不靠他也能好起来」的清单。</b>朋友、运动、一件能沉浸的事，是你情绪的安全垫。',
+      '<b>允许对方有延迟。</b>把「他现在没空」和「他不在意我」分开，这一条能解决你八成的内耗。'
+    ]
+  },
+  avoidant: {
+    name:'远岸', en:'THE FAR SHORE',
+    tagline:'你需要空间，也值得被靠近。',
+    desc:'你习惯自己处理情绪，不轻易麻烦别人。亲密对你是需要适应的东西，而不是天生的本能。你并非冷淡，只是把「不被打扰」当成了安全感的来源。',
+    match:['自洽独立','不查岗','稳定在场','尊重节奏'],
+    matchText:'适合你的是能自己站得住的人：他有自己的生活和节奏，不会因为你安静两天就慌乱，也不会用亲密来绑住你。他像岸边的灯，不追问你去哪，但一直在。',
+    avoid:['高控制型','情绪索取型','用亲密绑住你的人'],
+    avoidText:'要小心那些把「你不回消息」当成问题、需要你持续证明在意的人。你们不是不合适，而是节奏相差太远，硬凑会两败俱伤。',
+    tips:[
+      '<b>提前说明你的节奏。</b>「我需要一点独处时间，不是不想理你」——一句话能省掉对方半个月的胡思乱想。',
+      '<b>用小的、稳定的动作代替大段表达。</b>一句「到家了」、一次顺手的帮忙，比长篇告白更适合你。',
+      '<b>不要用撤退来解决冲突。</b>离开现场可以，但要留一句「我晚点回来谈」，这决定对方是在等你，还是在绝望。'
+    ]
+  },
+  tidal: {
+    name:'潮汐', en:'THE TIDES',
+    tagline:'你想靠近，又怕靠得太近。',
+    desc:'你身上同时住着「很想被抱住」和「别靠太近」两种声音。你的亲密需求摇摆不定，取决于对方给了多少回应——这让你的关系常常忽远忽近。',
+    match:['节奏稳定','不含糊','有耐心','能接住变化'],
+    matchText:'适合你的是「可预测」的人：他说的话和做的事基本一致，不会因为你的摇摆而跟着晃。你不需要一个完美的人，只需要一个稳得住的人，让你敢慢慢靠近。',
+    avoid:['同样摇摆的人','游戏化关系','把关系当博弈的人'],
+    avoidText:'两个都在试探的人凑在一起，只会互相消耗。要警惕那些把「谁先认真谁就输」当规则的人——你经不起又一场拉锯。',
+    tips:[
+      '<b>先分清「我想要的」和「我怕的」。</b>很多摇摆不是不想要，而是不敢要，看清这一点，选择会容易很多。',
+      '<b>把节奏说在前面。</b>「我可能需要慢慢来」比突然的冷淡诚实得多，也安全得多。',
+      '<b>给自己一个观察期。</b>别在两周内下判断，用三个月看对方是否一致——一致性比热烈更能说明问题。'
+    ]
+  }
+};
+
+var state = { view:'intro', i:0, ans:new Array(Q.length).fill(null) };
+var app = document.getElementById('app');
+
+/* ===== 工具 ===== */
+function pctDim(key){
+  var s = 0, n = 0;
+  for (var i = 0; i < Q.length; i++){
+    if (Q[i].dim !== key) continue;
+    var v = state.ans[i]; if (v === null) v = 2;
+    if (Q[i].rev) v = 4 - v;      /* 0..4 反向 */
+    s += v; n++;
+  }
+  if (!n) return 0;
+  return Math.round(s / (n * 4) * 100);
+}
+
+function loveLang(){
+  var box = {};
+  for (var i = 0; i < Q.length; i++){
+    if (Q[i].dim !== 'A') continue;
+    var v = state.ans[i]; if (v === null) v = 2;
+    box[Q[i].lang] = v;
+  }
+  var arr = Object.keys(box).map(function(k){ return { k:k, v:box[k] }; });
+  arr.sort(function(a,b){ return b.v - a.v; });
+  return { top:arr[0].k, second:arr[1].k };
+}
+
+/* ===== 首屏 ===== */
+function renderIntro(){
+  app.innerHTML = [
+    '<div class="wrap">',
+      '<header class="topbar">',
+        '<span class="brand"><i></i>A LOVE PROFILE</span>',
+        '<span>匿名作答 · 本地计算</span>',
+      '</header>',
+      '<section class="card intro">',
+        '<div class="seal">',
+          '<svg viewBox="0 0 24 24" aria-hidden="true">',
+            '<path d="M12 20.2s-7.2-4.5-7.2-9.6A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.2 3.4c0 5.1-7.2 9.6-7.2 9.6z" fill="none" stroke="#D08E78" stroke-width="1.5" stroke-linejoin="round"/>',
+          '</svg>',
+        '</div>',
+        '<div class="eyebrow">PROFESSIONAL LOVE ASSESSMENT</div>',
+        '<h1>专业爱情测评</h1>',
+        '<div class="subline"><i></i>什么样的异性，更适合你<i></i></div>',
+        '<p class="lead">20 道题，把你的亲密节奏、冲突方式和表达爱的方式摊开来看。不用判断谁好谁坏——真正的问题是：谁的频率，和你最合。</p>',
+        '<div class="meta-row">',
+          '<span><em></em>20 道题</span>',
+          '<span><em></em>约 4 分钟</span>',
+          '<span><em></em>匿名 · 不上传</span>',
+        '</div>',
+        '<div class="divider"></div>',
+        '<div class="principle">',
+          '<div><b>依恋视角</b><p>参考成人依恋理论，看你在亲密里如何靠近、如何退开。</p></div>',
+          '<div><b>爱语视角</b><p>参考五种爱的语言，看你怎样接收「被爱」的信号。</p></div>',
+          '<div><b>相处视角</b><p>给出适合你的类型、要留意的类型，以及具体做法。</p></div>',
+        '</div>',
+        '<button class="btn-primary" id="start">开始测评 <span>→</span></button>',
+        '<p class="tiny">答案只存在这台设备的浏览器里，关闭页面即清除</p>',
+      '</section>',
+      '<footer class="foot">本测评用于自我了解与关系梳理，不构成心理学诊断或关系预测</footer>',
+    '</div>'
+  ].join('');
+
+  document.getElementById('start').onclick = function(){
+    state.view = 'quiz'; state.i = 0; render();
+    window.scrollTo({ top:0, behavior:'auto' });
+  };
+}
+
+/* ===== 答题 ===== */
+function renderQuiz(){
+  var q = Q[state.i];
+  var dimName = { D:'亲密节奏', C:'冲突方式', S:'情绪反应', L:'生活节奏', A:'爱语偏好' }[q.dim];
+  var opts = '';
+  for (var k = 0; k < OPTIONS.length; k++){
+    var sel = state.ans[state.i] === k ? ' sel' : '';
+    opts += '<button class="opt' + sel + '" data-v="' + k + '">'
+      + '<span class="n">' + (k + 1) + '</span><span>' + OPTIONS[k] + '</span></button>';
+  }
+
+  app.innerHTML = [
+    '<div class="wrap">',
+      '<header class="topbar">',
+        '<span class="brand"><i></i>A LOVE PROFILE</span>',
+        '<span>第 ' + (state.i + 1) + ' / ' + Q.length + ' 题</span>',
+      '</header>',
+      '<section class="card">',
+        '<div class="progress"><div class="progress-fill" style="width:' + (state.i / Q.length * 100) + '%"></div></div>',
+        '<div class="q-head">',
+          '<span class="q-no">Q' + String(state.i + 1).padStart(2, '0') + '<span> / ' + Q.length + '</span></span>',
+          '<span class="q-dim">' + dimName + '</span>',
+        '</div>',
+        '<h2 class="q-text">' + q.t + '</h2>',
+        '<div class="opts" id="opts">' + opts + '</div>',
+        '<div class="quiz-foot">',
+          '<button class="btn-ghost" id="back"' + (state.i === 0 ? ' disabled' : '') + '>← 上一题</button>',
+          '<span class="hint">键盘 1 – 5 快速作答</span>',
+        '</div>',
+      '</section>',
+    '</div>'
+  ].join('');
+
+  var btns = document.querySelectorAll('.opt');
+  for (var b = 0; b < btns.length; b++){
+    btns[b].onclick = function(){ answer(parseInt(this.getAttribute('data-v'), 10)); };
+  }
+  document.getElementById('back').onclick = function(){
+    if (state.i > 0){ state.i--; render(); window.scrollTo({ top:0, behavior:'smooth' }); }
+  };
+}
+
+function answer(v){
+  state.ans[state.i] = v;
+  var btns = document.querySelectorAll('.opt');
+  for (var i = 0; i < btns.length; i++){
+    btns[i].classList.toggle('sel', parseInt(btns[i].getAttribute('data-v'), 10) === v);
+  }
+  setTimeout(function(){
+    if (state.i < Q.length - 1){
+      state.i++; render(); window.scrollTo({ top:0, behavior:'smooth' });
+    } else {
+      state.view = 'result'; render(); window.scrollTo({ top:0, behavior:'auto' });
+    }
+  }, 220);
+}
+
+document.addEventListener('keydown', function(e){
+  if (state.view !== 'quiz') return;
+  if (e.key >= '1' && e.key <= '5'){ answer(parseInt(e.key, 10) - 1); }
+  if (e.key === 'ArrowLeft' && state.i > 0){ state.i--; render(); }
+});
+
+/* ===== 雷达图 ===== */
+function radarSVG(vals){
+  var cx = 150, cy = 150, R = 104;
+  var angles = [-90, 0, 90, 180];
+  var grid = '', axes = '', labels = '';
+
+  for (var g = 1; g <= 4; g++){
+    var rr = R * g / 4, pts = [];
+    for (var i = 0; i < 4; i++){
+      var a = angles[i] * Math.PI / 180;
+      pts.push((cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1));
+    }
+    grid += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(70,61,54,.09)" stroke-width="1" />';
+  }
+  for (var j = 0; j < 4; j++){
+    var a2 = angles[j] * Math.PI / 180;
+    axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a2) * R).toFixed(1) + '" y2="' + (cy + Math.sin(a2) * R).toFixed(1) + '" stroke="rgba(70,61,54,.09)" stroke-width="1" />';
+  }
+
+  var dp = [];
+  for (var m = 0; m < 4; m++){
+    var a3 = angles[m] * Math.PI / 180;
+    var rad = R * (vals[m] / 100);
+    dp.push((cx + Math.cos(a3) * rad).toFixed(1) + ',' + (cy + Math.sin(a3) * rad).toFixed(1));
+  }
+
+  var labelPos = [
+    { x:cx,  y:cy - R - 16, anchor:'middle' },
+    { x:cx + R + 14, y:cy + 4, anchor:'start' },
+    { x:cx,  y:cy + R + 24, anchor:'middle' },
+    { x:cx - R - 14, y:cy + 4, anchor:'end' }
+  ];
+  for (var n = 0; n < 4; n++){
+    labels += '<text x="' + labelPos[n].x + '" y="' + labelPos[n].y + '" text-anchor="' + labelPos[n].anchor + '"'
+      + ' font-family="\'Noto Sans SC\',sans-serif" font-size="11.5" fill="#8E8075" letter-spacing="0.5">'
+      + DIMS[n].name + '</text>';
+  }
+
+  return '<svg viewBox="0 0 300 300" role="img" aria-label="四维关系倾向雷达图">'
+    + '<defs><linearGradient id="rf" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0%" stop-color="rgba(208,142,120,.46)"/>'
+    + '<stop offset="100%" stop-color="rgba(163,189,158,.46)"/>'
+    + '</linearGradient></defs>'
+    + grid + axes
+    + '<polygon class="radar-fill" points="' + dp.join(' ') + '" fill="url(#rf)" stroke="#D08E78" stroke-width="1.6" stroke-linejoin="round" />'
+    + dp.map(function(p){
+        var xy = p.split(',');
+        return '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3" fill="#FFFBF8" stroke="#D08E78" stroke-width="1.6" />';
+      }).join('')
+    + labels
+    + '</svg>';
+}
+
+/* ===== 结果 ===== */
+function renderResult(){
+  var D = pctDim('D'), C = pctDim('C'), S = pctDim('S'), L = pctDim('L');
+  var key;
+  if (S >= 60) key = 'calm';
+  else if (D >= 58) key = 'anxious';
+  else if (D <= 42) key = 'avoidant';
+  else key = 'tidal';
+  var T = TYPES[key];
+
+  var ll = loveLang();
+  var top = LANGS[ll.top], second = LANGS[ll.second];
+
+  var vals = [D, C, S, L];
+  var dimHtml = '';
+  for (var i = 0; i < DIMS.length; i++){
+    dimHtml += '<div class="dim-item">'
+      + '<div class="dim-top"><span class="dim-name">' + DIMS[i].name + '</span>'
+      + '<span class="dim-val">' + vals[i] + '</span></div>'
+      + '<div class="dim-track"><div class="dim-fill" style="--w:' + vals[i] + '%;--c:' + DIMS[i].color + '"></div></div>'
+      + '<div class="dim-note">' + DIMS[i].note + '</div>'
+      + '</div>';
+  }
+
+  var matchChips = T.match.map(function(t){ return '<span class="chip warm">' + t + '</span>'; }).join('');
+  var avoidChips = T.avoid.map(function(t){ return '<span class="chip">' + t + '</span>'; }).join('');
+  var tipsHtml = T.tips.map(function(t){ return '<li>' + t + '</li>'; }).join('');
+
+  /* 生活节奏补充建议 */
+  var paceNote = L >= 60
+    ? '你依赖确定性——提前知道安排会让你放松。对方最好是能一起做计划、也允许临时改期的人；如果他是随时起意的类型，记得把「变卦」当成他的常态，而不是不重视你。'
+    : (L <= 40
+      ? '你偏爱随性——计划太满会让你窒息。对方最好是能接住变化、不催促你的人；如果你是那个总在改计划的一方，记得主动给对方一点可预期性。'
+      : '你在计划与随性之间比较平衡，能和大多数节奏相处；真正需要注意的是对方是否愿意在节奏不一致时协商，而不是单方面要求你适应。');
+
+  app.innerHTML = [
+    '<div class="wrap">',
+      '<header class="topbar">',
+        '<span class="brand"><i></i>A LOVE PROFILE</span>',
+        '<span>测评结果</span>',
+      '</header>',
+      '<section class="card">',
+        '<div class="result-hero">',
+          '<div class="eyebrow">你的关系画像</div>',
+          '<h2 class="type-name">' + T.name + '<small>' + T.en + '</small></h2>',
+          '<p class="type-tagline">' + T.tagline + '</p>',
+          '<p class="type-desc">' + T.desc + '</p>',
+        '</div>',
+
+        '<div class="radar-block">',
+          '<div class="radar-wrap">' + radarSVG(vals) + '</div>',
+          '<div class="dim-list">' + dimHtml + '</div>',
+        '</div>',
+
+        '<div class="sec">',
+          '<div class="sec-title">适合你的异性，大概是这样的人</div>',
+          '<p class="sec-sub">MATCH PROFILE</p>',
+          '<div class="chips">' + matchChips + '</div>',
+          '<p class="sec-text">' + T.matchText + '</p>',
+        '</div>',
+
+        '<div class="sec">',
+          '<div class="sec-title">要留意这几类，不用害怕，但要看清</div>',
+          '<p class="sec-sub">TAKE CARE</p>',
+          '<div class="chips">' + avoidChips + '</div>',
+          '<p class="sec-text">' + T.avoidText + '</p>',
+        '</div>',
+
+        '<div class="sec">',
+          '<div class="sec-title">你们的相处提示</div>',
+          '<p class="sec-sub">HOW TO BE WITH YOU</p>',
+          '<ol class="tips">' + tipsHtml + '</ol>',
+        '</div>',
+
+        '<div class="sec">',
+          '<div class="sec-title">你接收爱的方式</div>',
+          '<p class="sec-sub">YOUR LOVE LANGUAGE</p>',
+          '<div class="love-lang">',
+            '<div class="big">' + top.name + '<small>' + top.en + '　·　次要：' + second.name + '</small></div>',
+            '<p>' + top.tip + '</p>',
+          '</div>',
+        '</div>',
+
+        '<div class="sec">',
+          '<div class="sec-title">关于节奏</div>',
+          '<p class="sec-sub">PACE</p>',
+          '<p class="sec-text">' + paceNote + '</p>',
+        '</div>',
+
+        '<div class="note-box">测评给的是倾向，不是判决。人会变，关系也会变——把它当作一次更清楚地描述自己的机会，而不是一张筛选别人的清单。</div>',
+
+        '<div class="actions">',
+          '<button class="btn-primary" id="copy">复制我的结果 <span>→</span></button>',
+          '<button class="btn-ghost" id="again">重新测一次</button>',
+        '</div>',
+        '<p class="tiny">本结果由自评分数换算得出，不构成心理学诊断，也不预测任何具体关系的结果。</p>',
+      '</section>',
+      '<footer class="foot">适合你的从来不是某一类人，而是某一种相处方式</footer>',
+    '</div>'
+  ].join('');
+
+  document.getElementById('again').onclick = function(){
+    state.ans = new Array(Q.length).fill(null);
+    state.i = 0; state.view = 'intro'; render();
+    window.scrollTo({ top:0, behavior:'auto' });
+  };
+
+  document.getElementById('copy').onclick = function(){
+    var txt = '我的爱情测评结果\n'
+      + '关系画像：' + T.name + '（' + T.tagline + '）\n'
+      + '亲密需要 ' + D + ' · 冲突直接度 ' + C + ' · 情绪稳定 ' + S + ' · 生活规划 ' + L + '\n'
+      + '适合的类型：' + T.match.join('、') + '\n'
+      + '要留意的类型：' + T.avoid.join('、') + '\n'
+      + '爱的语言：' + top.name + '（次要 ' + second.name + '）\n'
+      + '（自评参考，不构成心理学诊断）';
+    var btn = this;
+    var done = function(){
+      btn.innerHTML = '已复制 ✓';
+      setTimeout(function(){ btn.innerHTML = '复制我的结果 <span>→</span>'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else {
+      fallbackCopy(txt, done);
+    }
+  };
+}
+
+function fallbackCopy(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ===== 启动 ===== */
+function render(){
+  if (state.view === 'intro') renderIntro();
+  else if (state.view === 'quiz') renderQuiz();
+  else renderResult();
+}
+render();
+</script>
+</body>
+</html>
